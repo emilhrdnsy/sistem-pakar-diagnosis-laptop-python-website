@@ -73,4 +73,6 @@ def basis_pengetahuan():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # app.run(debug=True)
+    # Masalah HTTP ERROR 403 (Access to 127.0.0.1 was denied) pada macOS ini terjadi karena port 5000 yang digunakan oleh Flask bentrok dengan layanan bawaan macOS bernama AirPlay Receiver (yang juga berjalan di port 5000), atau karena aplikasi Flask Anda belum memiliki rute (@app.route('/')) yang mengizinkan akses ke halaman utama.
+    app.run(debug=True, port=5001)
