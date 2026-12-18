@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="hero">
+  <p class="label">Bab VII · Implementasi Sistem Pakar</p>
+  <h1>Laptop Anda tidak mau menyala?</h1>
+  <p class="lead">Jawab {{ kb.gejala|length }} pertanyaan singkat. Sistem akan menelusuri aturan dari pakar dengan <em>forward chaining</em>, menghitung <em>certainty factor</em>, lalu menjelaskan alasannya.</p>
+  <a class="tombol" href="{{ url_for('konsultasi') }}">Mulai konsultasi</a>
+</section>
+<section class="kartu-grid">
+  <div class="kartu"><h2>{{ kb.gejala|length }} gejala</h2><p>Pertanyaan yang diajukan kepada pengguna.</p></div>
+  <div class="kartu"><h2>{{ kb.kerusakan|length }} kerusakan</h2><p>Hipotesis yang dapat disimpulkan sistem.</p></div>
+  <div class="kartu"><h2>{{ kb.aturan|length }} aturan</h2><p>Aturan IF–THEN beserta nilai CF dari pakar.</p></div>
+</section>
+{% endblock %}

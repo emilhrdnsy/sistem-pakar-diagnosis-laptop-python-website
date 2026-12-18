@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block judul %}Hasil · {{ kb.nama }}{% endblock %}
+{% block isi %}
+<h1>Hasil diagnosis</h1>
+{% if diagnosis %}
+<ol class="daftar-hasil">
+  {% for d in diagnosis %}
+  <li class="kartu{% if loop.first %} utama{% endif %}">
+    <div class="baris-hasil">
+      <h2>{{ d.nama }}</h2>
+      <p class="cf">CF {{ '%.2f'|format(d.cf) }} · <strong>{{ d.istilah }}</strong></p>
+    </div>
+    <div class="bar" role="img" aria-label="Tingkat keyakinan {{ d.persen }} persen"><span style="width: {{ d.persen }}%"></span></div>
+    <p class="solusi"><strong>Saran:</strong> {{ d.solusi }}</p>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<div class="kartu"><p>Belum ada aturan yang terpenuhi. Coba jawab dengan keyakinan yang lebih tinggi pada gejala yang Anda alami.</p></div>
+{% endif %}
+
+<h2 class="sub">Bagaimana kesimpulan ini diperoleh? (HOW)</h2>
+<div class="tabel-box">
+<table>
+  <thead><tr><th>Aturan</th><th>CF premis</th><th>CF aturan</th><th>CF hasil</th><th>Untuk</th><th>Akumulasi</th></tr></thead>
+  <tbody>
+  {% for j in jejak %}
+  <tr><td>{{ j.aturan }}</td><td>{{ '%.2f'|format(j.cf_premis) }}</td><td>{{ '%+.2f'|format(j.cf_aturan) }}</td>
+      <td>{{ '%+.2f'|format(j.cf_hasil) }}</td><td>{{ kb.label[j.hipotesis] }}</td><td>{{ '%+.3f'|format(j.akumulasi) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2 class="sub">Jawaban Anda</h2>
+<ul class="jawaban">
+  {% for j in jawaban %}<li>{{ j.pertanyaan }} <span>{{ j.teks }} (CF {{ '%.1f'|format(j.cf) }})</span></li>{% endfor %}
+</ul>
+<a class="tombol" href="{{ url_for('konsultasi') }}">Konsultasi ulang</a>
+{% endblock %}

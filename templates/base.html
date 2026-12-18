@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}{{ kb.nama }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-isi">
+      <a class="merek" href="{{ url_for('beranda') }}">Sistem Pakar <span>Diagnosis Laptop</span></a>
+      <nav aria-label="Menu utama">
+        <a href="{{ url_for('beranda') }}">Beranda</a>
+        <a href="{{ url_for('konsultasi') }}">Konsultasi</a>
+        <a href="{{ url_for('basis_pengetahuan') }}">Basis Pengetahuan</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block isi %}{% endblock %}
+  </main>
+  <footer class="wrap kaki">
+    Contoh aplikasi untuk <em>Buku Ajar Sistem Pakar</em> (Emil Hardiansyah). Hasil diagnosis adalah perkiraan untuk pembelajaran, bukan pengganti pemeriksaan teknisi.
+  </footer>
+</body>
+</html>

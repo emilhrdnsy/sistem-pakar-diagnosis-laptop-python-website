@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block judul %}Konsultasi · {{ kb.nama }}{% endblock %}
+{% block isi %}
+<h1>Konsultasi</h1>
+<p class="lead">Pilih seberapa yakin Anda terhadap setiap gejala. Jika tidak tahu, biarkan pada pilihan "Tidak tahu".</p>
+<form method="post" action="{{ url_for('hasil') }}" class="form-konsultasi">
+  {% for p in pertanyaan %}
+  <fieldset class="kartu">
+    <legend><span class="kode">{{ p.kode }}</span> {{ p.pertanyaan }}</legend>
+    <div class="pilihan">
+      {% for nilai, teks in skala %}
+      <label class="opsi">
+        <input type="radio" name="{{ p.kode }}" value="{{ nilai }}" {% if loop.first %}checked{% endif %}>
+        <span>{{ teks }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <details class="why">
+      <summary>Mengapa pertanyaan ini ditanyakan? (WHY)</summary>
+      <p>Jawaban ini dipakai oleh aturan berikut:</p>
+      <ul>{% for a in p.why %}<li>{{ a }}</li>{% endfor %}</ul>
+    </details>
+  </fieldset>
+  {% endfor %}
+  <button type="submit" class="tombol">Lihat hasil diagnosis</button>
+</form>
+{% endblock %}

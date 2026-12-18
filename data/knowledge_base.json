@@ -1,0 +1,26 @@
+{
+  "nama": "Sistem Pakar Diagnosis Laptop Mati",
+  "ambang_batas": 0.2,
+  "gejala": [
+    {"kode": "E1", "pertanyaan": "Apakah lampu indikator charger tidak menyala?"},
+    {"kode": "E2", "pertanyaan": "Apakah laptop mati total (tidak ada lampu atau suara sama sekali)?"},
+    {"kode": "E3", "pertanyaan": "Apakah laptop tetap mati walaupun dicoba dengan adaptor lain yang normal?"},
+    {"kode": "E4", "pertanyaan": "Apakah laptop hanya bisa menyala saat adaptor terpasang?"},
+    {"kode": "E5", "pertanyaan": "Apakah baterai cepat habis?"}
+  ],
+  "kerusakan": [
+    {"kode": "H1", "nama": "Adaptor rusak",
+     "solusi": "Coba adaptor lain yang sesuai spesifikasi laptop. Jika laptop menyala, ganti adaptor dengan yang asli atau setara."},
+    {"kode": "H2", "nama": "Baterai rusak",
+     "solusi": "Periksa kesehatan baterai melalui aplikasi bawaan sistem operasi. Ganti baterai di tempat servis; jangan membuka atau menusuk baterai sendiri."},
+    {"kode": "H3", "nama": "Kerusakan motherboard",
+     "solusi": "Bawa laptop ke teknisi atau servis resmi untuk pemeriksaan jalur daya pada motherboard. Jangan membongkar sendiri jika belum berpengalaman."}
+  ],
+  "aturan": [
+    {"id": "R1", "if": ["E1"], "op": "AND", "then": "H1", "cf": 0.8},
+    {"id": "R2", "if": ["E2", "E3"], "op": "AND", "then": "H3", "cf": 0.7},
+    {"id": "R3", "if": ["E4", "E5"], "op": "OR", "then": "H2", "cf": 0.8},
+    {"id": "R4", "if": ["E2"], "op": "AND", "then": "H1", "cf": 0.4},
+    {"id": "R5", "if": ["E3"], "op": "AND", "then": "H1", "cf": -0.6}
+  ]
+}

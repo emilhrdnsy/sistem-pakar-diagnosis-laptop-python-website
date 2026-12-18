@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block judul %}Basis Pengetahuan · {{ kb.nama }}{% endblock %}
+{% block isi %}
+<h1>Basis pengetahuan</h1>
+<p class="lead">Isi halaman ini dibaca dari <code>data/knowledge_base.json</code>. Ubah file tersebut untuk menambah gejala, kerusakan, atau aturan tanpa mengubah kode program. Aturan hanya dijalankan jika CF premisnya lebih dari {{ kb.ambang_batas }}.</p>
+<h2 class="sub">Aturan</h2>
+<div class="tabel-box">
+<table>
+  <thead><tr><th>Kode</th><th>IF</th><th>THEN</th><th>CF</th></tr></thead>
+  <tbody>
+  {% for r in kb.aturan %}
+  <tr><td>{{ r.id }}</td><td>{{ r['if']|join(' ' ~ r.op ~ ' ') }}</td><td>{{ kb.label[r.then] }}</td><td>{{ r.cf }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<h2 class="sub">Gejala</h2>
+<div class="tabel-box">
+<table>
+  <thead><tr><th>Kode</th><th>Pertanyaan</th></tr></thead>
+  <tbody>{% for g in kb.gejala %}<tr><td>{{ g.kode }}</td><td>{{ g.pertanyaan }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+<h2 class="sub">Kerusakan</h2>
+<div class="tabel-box">
+<table>
+  <thead><tr><th>Kode</th><th>Nama</th><th>Saran</th></tr></thead>
+  <tbody>{% for k in kb.kerusakan %}<tr><td>{{ k.kode }}</td><td>{{ k.nama }}</td><td>{{ k.solusi }}</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% endblock %}
