@@ -48,7 +48,7 @@ sistem-pakar-diagnosis-laptop/
    ```
    python app.py
    ```
-6. Buka browser ke **http://127.0.0.1:5000**. Hentikan server dengan **Ctrl+C**.
+6. Buka browser ke **http://127.0.0.1:5001**. Hentikan server dengan **Ctrl+C**.
 
 Di macOS/Linux, jika perintah `python` tidak dikenal, gunakan `python3` dan `pip3`.
 
